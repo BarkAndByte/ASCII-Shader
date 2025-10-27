@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://bay8vqaliodbi"]
+
+[ext_resource type="PackedScene" uid="uid://hkncolchhdob" path="res://ascii_quad.tscn" id="1_ig7tw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
+resource_local_to_scene = true
+size = Vector2(20, 20)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1bvp3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0, 0, 1, 1)
+
+[node name="main" type="Node3D"]
+
+[node name="Box" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42854, 0)
+mesh = SubResource("BoxMesh_ig7tw")
+skeleton = NodePath("../Floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_0xm2m")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_h2yge")
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47291148, 2.8846235)
+mesh = SubResource("SphereMesh_1bvp3")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.08900422, -0.47247386, 0.87683904, 0.047713645, 0.8813447, 0.47005844, -0.99488777, 0, 0.10098684, 6.519125, 4.507453, 0.4371996)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.49667105, 0.8679388, 0, -0.8679388, -0.49667105, 0, 0, 0)
+
+[node name="ScreenSquad" parent="." instance=ExtResource("1_ig7tw")]

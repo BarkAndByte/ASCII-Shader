@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://hkncolchhdob"]
+
+[ext_resource type="Material" uid="uid://dww8232kdpax" path="res://ascii_material.tres" id="1_cnsbl"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_uykhq"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="ScreenSquad" type="MeshInstance3D"]
+material_override = ExtResource("1_cnsbl")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_uykhq")

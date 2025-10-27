@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://dww8232kdpax"]
+
+[ext_resource type="Shader" uid="uid://dbn5ik0qlldc" path="res://ascii-shader.gdshader" id="1_nauc2"]
+[ext_resource type="Texture2D" uid="uid://b40thxte0rv37" path="res://fillASCII.png" id="2_00odd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nauc2")
+shader_parameter/backround_color = Color(0.059943654, 6.884502e-05, 0.17638132, 1)
+shader_parameter/text_color = Color(1, 1, 0.3019608, 1)
+shader_parameter/use_pixel_color = false
+shader_parameter/_ascii_tex = ExtResource("2_00odd")
+shader_parameter/_char_size = 8.0
+shader_parameter/_char_count = 10.0
